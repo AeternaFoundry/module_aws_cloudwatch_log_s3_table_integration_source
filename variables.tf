@@ -8,6 +8,8 @@ Optional:
     - data_source (block):
         - name (required)
         - type (required)
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -17,6 +19,9 @@ EOT
       name = string
       type = string
     })))
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
 }
 

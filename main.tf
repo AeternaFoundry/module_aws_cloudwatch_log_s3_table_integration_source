@@ -11,5 +11,12 @@ resource "aws_cloudwatch_log_s3_table_integration_source" "cloudwatch_log_s3_tab
       type = data_source.value.type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 
